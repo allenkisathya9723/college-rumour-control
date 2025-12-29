@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Rumour Control</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <img src="{{ url_for('static', filename='college_logo.png') }}">
+    <h1>College Rumour Control & Verification</h1>
+</header>
+
+<div class="box">
+    <h2>Submit a College Rumour</h2>
+    <form method="POST">
+        <input type="text" name="rumour" required placeholder="Enter rumour">
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<div class="box">
+    <h2>Verified Information</h2>
+    <table>
+        <tr>
+            <th>Rumour</th>
+            <th>Status</th>
+            <th>Reply</th>
+            <th>Verified By</th>
+        </tr>
+        {% for r in rumours %}
+        <tr>
+            <td>{{ r[0] }}</td>
+            <td>{{ r[1] }}</td>
+            <td>{{ r[2] }}</td>
+            <td>{{ r[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

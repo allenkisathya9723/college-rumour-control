@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <img src="{{ url_for('static', filename='college_logo.png') }}">
+    <h1>Admin Panel ({{ role }})</h1>
+    <a href="/logout">Logout</a>
+</header>
+
+<div class="box">
+<table>
+    <tr>
+        <th>Rumour</th>
+        <th>Status</th>
+        <th>Reply</th>
+        <th>Action</th>
+    </tr>
+    {% for r in rumours %}
+    <tr>
+        <form method="POST">
+            <td>{{ r[1] }}</td>
+            <td>
+                <select name="status">
+                    <option {{ 'selected' if r[2]=='TRUE' }}>TRUE</option>
+                    <option {{ 'selected' if r[2]=='FALSE' }}>FALSE</option>
+                </select>
+            </td>
+            <td>
+                <input type="text" name="reply" value="{{ r[3] }}">
+            </td>
+            <td>
+                <input type="hidden" name="id" value="{{ r[0] }}">
+                <button type="submit">Update</button>
+            </td>
+        </form>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+</body>
+</html>
